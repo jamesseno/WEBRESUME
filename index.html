@@ -3,332 +3,763 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Michael James M. Seño — Web Resume</title>
+  <title>Michael James M. Seño | IT &amp; Technical Support Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --accent: #2563eb;
+      --accent-glow: #38bdf8;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
+
     html {
       scroll-behavior: smooth;
     }
+
     body {
-      margin: 0;
-      padding: 20px 12px;
-      background-color: #eef2f6;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #1f2937;
-      line-height: 1.6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
     }
-    .resume-wrapper {
-      max-width: 960px;
-      margin: 0 auto;
-      background: #ffffff;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    /* Clickable Navigation Bar */
-    .resume-nav {
+
+    /* Sticky Glassmorphic Navigation */
+    .navbar {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background-color: #0f294a;
-      padding: 14px 20px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 14px 24px;
+    }
+
+    .nav-container {
+      max-width: 1020px;
+      margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-    }
-    .resume-nav a {
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      padding: 6px 10px;
-      border-radius: 4px;
-      transition: background 0.2s ease;
-    }
-    .resume-nav a:hover {
-      background-color: #1d4ed8;
-    }
-    /* Header & Profile Picture */
-    .resume-header {
-      background: linear-gradient(135deg, #163a66 0%, #0f294a 100%);
-      color: #ffffff;
-      padding: 40px 30px;
-      display: flex;
-      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      gap: 30px;
+      flex-wrap: wrap;
+      gap: 12px;
     }
+
+    .nav-brand {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-brand span {
+      color: var(--accent-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 65%);
+      color: #ffffff;
+      padding: 64px 24px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .hero-container {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--accent-glow), #2563eb, #6366f1);
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.4);
+      flex-shrink: 0;
+    }
+
     .profile-pic {
-      width: 150px;
-      height: 150px;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       object-position: top;
       border-radius: 50%;
-      border: 4px solid #ffffff;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-      flex-shrink: 0;
+      background: #1e293b;
+      display: block;
     }
-    .header-info h1 {
-      margin: 0 0 6px 0;
-      font-size: 28px;
-      font-weight: 700;
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #1e293b;
       color: #ffffff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: 2px;
     }
-    .header-info .subtitle {
-      font-size: 16px;
-      color: #cbd5e1;
-      margin: 0 0 14px 0;
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #34d399;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    .hero-text h1 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .hero-role {
+      font-size: 17px;
+      color: #93c5fd;
       font-weight: 500;
+      margin-bottom: 20px;
     }
-    .contact-links {
+
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 15px;
-      font-size: 14px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    .contact-links a, .contact-links span {
-      color: #e2e8f0;
-      text-decoration: none;
-    }
-    .contact-links a:hover {
-      text-decoration: underline;
+
+    .btn-primary {
+      background: var(--accent);
       color: #ffffff;
-    }
-    /* Body Sections */
-    .resume-body {
-      padding: 30px 35px;
-    }
-    .resume-section {
-      margin-bottom: 32px;
-      scroll-margin-top: 65px;
-    }
-    .resume-section h2 {
-      font-size: 19px;
-      color: #0f294a;
-      border-bottom: 2px solid #0f294a;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-    .item-card {
-      margin-bottom: 16px;
-    }
-    .item-title {
-      font-weight: 700;
-      font-size: 16px;
-      color: #111827;
-    }
-    .item-org {
+      text-decoration: none;
+      font-size: 14px;
       font-weight: 600;
-      color: #1d4ed8;
-      font-size: 14.5px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .item-date {
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .hero-location {
       font-size: 13.5px;
-      color: #6b7280;
-      margin-bottom: 6px;
+      color: #cbd5e1;
     }
-    .resume-list {
-      margin: 6px 0 0 20px;
-      padding: 0;
+
+    /* Main Content Container */
+    .main-container {
+      max-width: 1020px;
+      margin: -30px auto 50px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
     }
-    .resume-list li {
-      margin-bottom: 6px;
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      scroll-margin-top: 76px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .section-card:hover {
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.2px;
+    }
+
+    /* Skills Grid & Pills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-group {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .skill-group h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #eff6ff;
+    }
+
+    /* Experience & Training Cards */
+    .exp-box {
+      border-left: 4px solid var(--accent);
+      padding-left: 20px;
+    }
+
+    .exp-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .exp-org {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 2px 0 6px;
+    }
+
+    .exp-date {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .clean-list {
+      margin-left: 18px;
+      color: #334155;
       font-size: 15px;
     }
-    .two-col-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+
+    .clean-list li {
+      margin-bottom: 8px;
     }
-    .info-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      padding: 16px;
+
+    /* Education Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      border-left: 2px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -33px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #dbeafe;
+    }
+
+    .timeline-level {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+    }
+
+    .timeline-school {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 2px 0;
+    }
+
+    .timeline-detail {
       font-size: 14.5px;
-    }
-    .info-box p {
-      margin: 4px 0;
-    }
-    .resume-footer {
-      background: #f1f5f9;
-      text-align: center;
-      padding: 16px;
-      font-size: 13px;
       color: #475569;
     }
-    @media (max-width: 600px) {
-      .resume-header {
-        justify-content: center;
+
+    /* Personal Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .info-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 8px;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* References Grid */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .ref-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .ref-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .ref-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .ref-card p {
+      font-size: 14px;
+      color: #475569;
+      margin-top: 3px;
+    }
+
+    .ref-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .ref-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px 16px 40px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 720px) {
+      .hero-container {
+        flex-direction: column;
         text-align: center;
+        gap: 24px;
       }
-      .contact-links {
+      .hero-actions {
         justify-content: center;
       }
-      .resume-body {
-        padding: 20px;
+      .hero-text h1 {
+        font-size: 28px;
+      }
+      .section-card {
+        padding: 22px 18px;
+      }
+      .nav-container {
+        justify-content: center;
       }
     }
   </style>
 </head>
 <body>
 
-<div class="resume-wrapper">
   <!-- Clickable Navigation Menu -->
-  <nav class="resume-nav">
-    <a href="#objective">Objective</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#education">Education</a>
-    <a href="#seminars">Seminars</a>
-    <a href="#personal">Personal Info</a>
-    <a href="#references">References</a>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#top" class="nav-brand">MJS<span>.DEV</span></a>
+      <div class="nav-links">
+        <a href="#objective">Objective</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#seminars">Training</a>
+        <a href="#personal">Personal</a>
+        <a href="#references">References</a>
+      </div>
+    </div>
   </nav>
 
-  <!-- Header Section -->
-  <header class="resume-header">
-    <img src="profile.jpg" alt="Michael James M. Seño" class="profile-pic" />
-    <div class="header-info">
-      <h1>Michael James M. Seño</h1>
-      <p class="subtitle">Bachelor of Science in Information Technology Student | IT &amp; HR Desk Support</p>
-      <div class="contact-links">
-        <span>📍 167 Purok 4 Barangay Culiat, Luzon Avenue, Quezon City</span>
-        <a href="mailto:jamesseno15@gmail.com">✉️ jamesseno15@gmail.com</a>
-        <a href="tel:+639107080236">📞 +63 910 708 0236</a>
+  <!-- Hero Section -->
+  <header id="top" class="hero">
+    <div class="hero-container">
+      <div class="avatar-ring">
+        <img
+          src="profile.jpg"
+          alt="Michael James M. Seño"
+          class="profile-pic"
+          onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+        />
+        <div id="avatarFallback" class="avatar-fallback">MS</div>
+      </div>
+
+      <div class="hero-text">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          BS Information Technology Student &bull; IT &amp; HR Desk Support
+        </div>
+        <h1>Michael James M. Seño</h1>
+        <p class="hero-role">Aspiring IT Support Specialist &amp; Systems Operations Associate</p>
+
+        <div class="hero-actions">
+          <a href="mailto:jamesseno15@gmail.com" class="btn-primary">✉️ jamesseno15@gmail.com</a>
+          <a href="tel:+639107080236" class="btn-secondary">📞 +63 910 708 0236</a>
+        </div>
+
+        <p class="hero-location">📍 167 Purok 4 Barangay Culiat, Luzon Avenue, Quezon City</p>
       </div>
     </div>
   </header>
 
-  <main class="resume-body">
+  <!-- Main Resume Content -->
+  <main class="main-container">
+
     <!-- Career Objective -->
-    <section id="objective" class="resume-section">
-      <h2>Career Objective</h2>
+    <section id="objective" class="section-card">
+      <div class="section-header">
+        <div class="section-icon">🎯</div>
+        <h2>Career Objective</h2>
+      </div>
       <p>
-        Detail-oriented Bachelor of Science in Information Technology student seeking an entry-level IT Support, Systems Administration, or Technical Operations role where I can apply my hands-on experience in network support, debugging, and administrative coordination to improve organizational efficiency.
+        Detail-oriented Bachelor of Science in Information Technology student at New Era University seeking an entry-level IT Support, Systems Administration, or Technical Operations position. Equipped with hands-on on-the-job training experience in network support, virtual conferencing administration, debugging, and frontline help desk coordination to support seamless organizational operations.
       </p>
     </section>
 
     <!-- Core Skills -->
-    <section id="skills" class="resume-section">
-      <h2>Core Competencies &amp; Technical Skills</h2>
-      <div class="two-col-grid">
-        <div class="info-box">
-          <strong>Technical &amp; IT Support</strong>
-          <ul class="resume-list">
-            <li>System &amp; Network Troubleshooting</li>
-            <li>Debugging &amp; Structured Code Analysis</li>
-            <li>Virtual Meeting &amp; Conferencing Administration</li>
-          </ul>
+    <section id="skills" class="section-card">
+      <div class="section-header">
+        <div class="section-icon">⚡</div>
+        <h2>Core Competencies &amp; Technical Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Technical &amp; IT Support</h3>
+          <div class="pill-wrap">
+            <span class="skill-pill">System &amp; Network Support</span>
+            <span class="skill-pill">Code Debugging</span>
+            <span class="skill-pill">Structured Programming</span>
+            <span class="skill-pill">Virtual Meeting Setup</span>
+            <span class="skill-pill">Technical Troubleshooting</span>
+          </div>
         </div>
-        <div class="info-box">
-          <strong>Administrative &amp; Interpersonal</strong>
-          <ul class="resume-list">
-            <li>Help Desk &amp; Frontline Call Handling</li>
-            <li>HR Desk Operations &amp; Documentation</li>
-            <li>Collaborative Team Problem-Solving</li>
-          </ul>
+        <div class="skill-group">
+          <h3>Administrative &amp; Interpersonal</h3>
+          <div class="pill-wrap">
+            <span class="skill-pill">IT &amp; HR Desk Support</span>
+            <span class="skill-pill">Frontline Call Handling</span>
+            <span class="skill-pill">Collaborative Problem-Solving</span>
+            <span class="skill-pill">Office Coordination</span>
+            <span class="skill-pill">Client Communication</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Work Experience -->
-    <section id="experience" class="resume-section">
-      <h2>Working Experience</h2>
-      <div class="item-card">
-        <div class="item-title">IT Support and Human Resources Desk Support (On-the-Job Training)</div>
-        <div class="item-org">Bureau of Jail Management and Penology Mutual Benefit Association, Incorporated (BJMPMBAI)</div>
-        <ul class="resume-list">
-          <li>Assisted in maintaining and troubleshooting internal system network operations.</li>
-          <li>Managed and generated virtual meeting links for internal staff coordination.</li>
-          <li>Handled incoming phone inquiries and provided frontline administrative and technical desk support.</li>
+    <!-- Working Experience -->
+    <section id="experience" class="section-card">
+      <div class="section-header">
+        <div class="section-icon">💼</div>
+        <h2>Working Experience</h2>
+      </div>
+      <div class="exp-box">
+        <div class="exp-title">IT Support and Human Resources Desk Support</div>
+        <div class="exp-org">Bureau of Jail Management and Penology Mutual Benefit Association, Incorporated (BJMPMBAI)</div>
+        <span class="exp-date">On-the-Job Training (OJT)</span>
+        <ul class="clean-list">
+          <li>Assisted in monitoring, maintaining, and troubleshooting internal system network operations.</li>
+          <li>Generated and managed virtual meeting links to support daily staff and administrative coordination.</li>
+          <li>Handled incoming phone calls and provided prompt, courteous frontline IT and HR desk support.</li>
         </ul>
       </div>
     </section>
 
-    <!-- Education -->
-    <section id="education" class="resume-section">
-      <h2>Educational Background</h2>
-      <div class="item-card">
-        <div class="item-title">Bachelor of Science in Information Technology</div>
-        <div class="item-org">New Era University — Central, Quezon City</div>
-        <div class="item-date">Tertiary (Current)</div>
+    <!-- Educational Background -->
+    <section id="education" class="section-card">
+      <div class="section-header">
+        <div class="section-icon">🎓</div>
+        <h2>Educational Background</h2>
       </div>
-      <div class="item-card">
-        <div class="item-title">Senior High School — Science, Technology, Engineering, and Mathematics (STEM) Strand</div>
-        <div class="item-org">Gardner College — North EDSA, Quezon City</div>
-        <div class="item-date">Secondary</div>
-      </div>
-      <div class="item-card">
-        <div class="item-title">Primary Education</div>
-        <div class="item-org">Toro Hills Elementary School — Bahay Toro, Quezon City</div>
-        <div class="item-date">Elementary</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-level">Tertiary &bull; Current</div>
+          <div class="timeline-school">New Era University</div>
+          <div class="timeline-detail">Bachelor of Science in Information Technology &mdash; Central, Quezon City</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-level">Secondary &bull; Senior High School</div>
+          <div class="timeline-school">Gardner College</div>
+          <div class="timeline-detail">Science, Technology, Engineering, and Mathematics (STEM) Strand &mdash; North EDSA, Quezon City</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-level">Elementary</div>
+          <div class="timeline-school">Toro Hills Elementary School</div>
+          <div class="timeline-detail">Primary Education &mdash; Bahay Toro, Quezon City</div>
+        </div>
       </div>
     </section>
 
     <!-- Seminars & Training -->
-    <section id="seminars" class="resume-section">
-      <h2>Seminars and Training Attended</h2>
-      <div class="item-card">
-        <div class="item-title">Senior Programming Assistance Integration (SENPAI)</div>
-        <div class="item-org">ACSS / New Era University</div>
-        <div class="item-date">February 6, 2026</div>
-        <ul class="resume-list">
-          <li>Participated in programming assistance and integration training focused on debugging, code structure, and collaborative problem-solving.</li>
+    <section id="seminars" class="section-card">
+      <div class="section-header">
+        <div class="section-icon">🏅</div>
+        <h2>Seminars &amp; Training Attended</h2>
+      </div>
+      <div class="exp-box">
+        <div class="exp-title">Senior Programming Assistance Integration (SENPAI)</div>
+        <div class="exp-org">ACSS / New Era University</div>
+        <span class="exp-date">February 6, 2026</span>
+        <ul class="clean-list">
+          <li>Participated in intensive programming assistance and integration training focused on debugging workflows, clean code structure, and collaborative problem-solving.</li>
         </ul>
       </div>
     </section>
 
     <!-- Personal Information -->
-    <section id="personal" class="resume-section">
-      <h2>Personal Information</h2>
-      <div class="two-col-grid info-box">
-        <div>
-          <p><strong>Date of Birth:</strong> June 15, 2007</p>
-          <p><strong>Place of Birth:</strong> F. Lanuza Alvarez, Sta. Cruz, Manila</p>
-          <p><strong>Gender:</strong> Male</p>
-          <p><strong>Civil Status:</strong> Single</p>
-          <p><strong>Nationality:</strong> Filipino</p>
+    <section id="personal" class="section-card">
+      <div class="section-header">
+        <div class="section-icon">📋</div>
+        <h2>Personal Information</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Date of Birth</span>
+          <span class="info-value">June 15, 2007</span>
         </div>
-        <div>
-          <p><strong>Ethnicity:</strong> Tagalog</p>
-          <p><strong>Height:</strong> 1.70 meters</p>
-          <p><strong>Weight:</strong> 95 kilograms</p>
-          <p><strong>Mother's Name:</strong> Joean Seño</p>
-          <p><strong>Father's Name:</strong> Michael Seño</p>
+        <div class="info-item">
+          <span class="info-label">Place of Birth</span>
+          <span class="info-value">F. Lanuza Alvarez, Sta. Cruz, Manila</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Gender</span>
+          <span class="info-value">Male</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Civil Status</span>
+          <span class="info-value">Single</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Nationality</span>
+          <span class="info-value">Filipino</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Ethnicity</span>
+          <span class="info-value">Tagalog</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Height</span>
+          <span class="info-value">1.70 meters</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Weight</span>
+          <span class="info-value">95 kilograms</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Mother's Name</span>
+          <span class="info-value">Joean Seño</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Father's Name</span>
+          <span class="info-value">Michael Seño</span>
         </div>
       </div>
     </section>
 
     <!-- Character References -->
-    <section id="references" class="resume-section">
-      <h2>Character References</h2>
-      <div class="two-col-grid">
-        <div class="info-box">
-          <p><strong>Annica Cerillo</strong> <em>(Academic Reference)</em></p>
+    <section id="references" class="section-card">
+      <div class="section-header">
+        <div class="section-icon">🤝</div>
+        <h2>Character References</h2>
+      </div>
+      <div class="ref-grid">
+        <div class="ref-card">
+          <span class="ref-tag">Academic Reference</span>
+          <h3>Annica Cerillo</h3>
           <p>Instructor, English Department</p>
           <p>Emilio Aguinaldo College</p>
           <p>Email: <a href="mailto:anniecacerillo@gmail.com">anniecacerillo@gmail.com</a></p>
         </div>
-        <div class="info-box">
-          <p><strong>Marlo Bautista</strong> <em>(Personal Reference)</em></p>
+        <div class="ref-card">
+          <span class="ref-tag">Personal Reference</span>
+          <h3>Marlo Bautista</h3>
           <p>Relationship: Family</p>
           <p>Email: <a href="mailto:badongbautista@gmail.com">badongbautista@gmail.com</a></p>
         </div>
       </div>
     </section>
+
   </main>
 
-  <footer class="resume-footer">
-    &copy; 2026 Michael James M. Seño. All rights reserved.
+  <footer>
+    &copy; 2026 Michael James M. Seño &bull; Built for Professional Portfolio &amp; Employment
   </footer>
-</div>
 
 </body>
 </html>
